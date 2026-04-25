@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Brief glow on a port marker that just changed role after STP reconverged.
+   The yellow ring fades in/out a few times so the user notices it even if
+   they were looking elsewhere when the link broke. */
+@keyframes changedPortPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 3px rgba(253, 224, 71, 0.45),
+      0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px rgba(253, 224, 71, 0.85),
+      0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.changed-port-pulse {
+  animation: changedPortPulse 1.1s ease-in-out infinite;
+}
+
+/* Floating "CHANGED" badge above a port that just flipped role.
+   Pops in with a tiny scale, then settles. */
+@keyframes changedBadgePulse {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+.changed-badge-pulse {
+  animation: changedBadgePulse 360ms ease-out both;
+}
+
+/* Toast notifications slide down from the top edge of the canvas. */
+@keyframes notificationPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.notification-pop {
+  animation: notificationPop 200ms ease-out both;
+}
